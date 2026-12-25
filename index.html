@@ -4,107 +4,404 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Азат &amp; Салтанат — 15.06.2027</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #fbf7f0;
+      --surface: #ffffff;
+      --ink: #3d332a;
+      --gold: #9c7634;
+      --gold-soft: #c69f59;
+      --sage: #8da193;
+      --sage-dark: #4f6356;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Montserrat', sans-serif; background: #fbf7f0; color: #3d332a; overflow-x: hidden; }
-    @keyframes movePhoto {
-      0% { transform: scale(1) translate(0, 0); }
-      50% { transform: scale(1.1) translate(-2%, -1.5%); }
-      100% { transform: scale(1) translate(0, 0); }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      padding-bottom: 92px;
+      line-height: 1.55;
     }
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+
+    /* Үстүнкү скролл индикатору */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+      z-index: 120;
+      transition: width 0.15s linear;
     }
-    .hero { position: relative; min-height: 92vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; overflow: hidden; }
-    .hero-bg { position: absolute; inset: -8%; background: linear-gradient(rgba(251,247,240,0.45), rgba(251,247,240,0.92)), url('./1000159039.jpg') center/cover no-repeat; animation: movePhoto 14s ease-in-out infinite; }
-    .card { position: relative; z-index: 2; max-width: 660px; width: 100%; background: rgba(251,247,240,0.92); border: 1px solid #c69f59; border-radius: 28px; padding: 44px 24px; animation: floatSoft 5s ease-in-out infinite; }
-    h1 { font-family: 'Great Vibes', cursive; font-size: clamp(3.2rem, 11vw, 5.2rem); color: #9c7634; }
-    .date { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; margin-top: 10px; }
-    .section { max-width: 900px; margin: 0 auto; padding: 56px 20px; text-align: center; }
-    h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: #9c7634; margin-bottom: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-    .photo { border-radius: 20px; overflow: hidden; border: 1px solid #c69f59; background: #fff; }
-    .photo img { width: 100%; height: 290px; object-fit: cover; display: block; animation: movePhoto 12s ease-in-out infinite; }
-    .gift { max-width: 420px; margin: 0 auto; background: #fff; border: 1px solid #c69f59; border-radius: 22px; padding: 14px; cursor: pointer; }
-    .gift img { width: 100%; height: 260px; object-fit: cover; border-radius: 16px; animation: floatSoft 4s ease-in-out infinite; }
-    .gift-msg { display: none; margin-top: 14px; padding: 16px; border-radius: 14px; background: #dfe7e1; }
-    .gift.open .gift-msg { display: block; }
-    .music-btn { position: fixed; right: 18px; bottom: 18px; z-index: 99; width: 54px; height: 54px; border-radius: 50%; border: 1px solid #9c7634; background: #fbf7f0; color: #9c7634; font-size: 1.3rem; cursor: pointer; }
-    .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 560px; margin: 0 auto; }
-    .t-box { background: #fff; border: 1px solid #c69f59; border-radius: 16px; padding: 16px 8px; }
-    .t-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: #9c7634; }
-    form { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    input, select, textarea, button.send { padding: 13px 16px; border-radius: 14px; border: 1px solid #c69f59; font-family: inherit; }
-    button.send { background: #8da193; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+
+    /* Кыймылга келүү (бир гана жолу, термелүүсүз) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Башкы бөлүм */
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 18px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(251, 247, 240, 0.55), rgba(251, 247, 240, 0.94)),
+        url('./1000159039.jpg') center / cover no-repeat;
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      width: 100%;
+      background: rgba(251, 247, 240, 0.95);
+      border: 1px solid var(--gold-soft);
+      border-radius: 26px;
+      padding: 40px 24px;
+      box-shadow: 0 14px 36px rgba(61, 51, 42, 0.08);
+    }
+    .kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.1rem, 11vw, 5rem);
+      color: var(--gold);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+    .date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+    .place { margin-top: 6px; font-size: 0.96rem; }
+    .host { margin-top: 12px; font-weight: 500; color: var(--sage-dark); }
+
+    /* Бөлүмдөр */
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 44px 18px;
+      text-align: center;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    /* Таймер */
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .t-box {
+      background: var(--surface);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 14px 6px;
+    }
+    .t-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .t-lbl { font-size: 0.85rem; margin-top: 4px; }
+
+    /* Галерея */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .photo {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--gold-soft);
+      background: var(--surface);
+    }
+    .photo img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .photo:hover img { transform: scale(1.03); }
+
+    /* Сыйлык кутучасы */
+    .gift {
+      max-width: 420px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--gold-soft);
+      border-radius: 22px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .gift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(61, 51, 42, 0.08);
+    }
+    .gift img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+    .gift-cta {
+      margin-top: 12px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .gift-msg {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.45s ease, opacity 0.45s ease, margin-top 0.35s ease, padding 0.35s ease;
+      border-radius: 14px;
+      background: #dfe7e1;
+      color: var(--sage-dark);
+      font-weight: 500;
+      padding: 0 16px;
+    }
+    .gift.open .gift-msg {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 14px;
+      padding: 16px;
+    }
+
+    /* RSVP формасы */
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    input, select, textarea, button.send {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-soft);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.96rem;
+    }
+    button.send {
+      background: var(--sage);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+    button.send:hover { background: var(--sage-dark); }
+    .ok {
+      display: none;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 18px;
+      border-radius: 16px;
+      background: #dfe7e1;
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+
+    /* Музыка баскычы */
+    .music-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 99;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(251, 247, 240, 0.96);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(61, 51, 42, 0.12);
+    }
+    .music-btn.playing {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .photo img, .gift, .gift-msg, .progress {
+        transition: none !important;
+        animation: none !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
-  <audio id="music" loop src="./5715611551_1_tiktok_68d02d74a697e7_27318227%20(1).mp3"></audio>
-  <button class="music-btn" onclick="toggleMusic()">♪</button>
+  <div id="progress" class="progress"></div>
+
+  <audio id="music" loop preload="none" src="./5715611551_1_tiktok_68d02d74a697e7_27318227%20(1).mp3"></audio>
+  <button id="musicBtn" class="music-btn" type="button" aria-pressed="false" onclick="toggleMusic()">
+    <span>♪</span>
+    <span id="musicLabel">Музыка</span>
+  </button>
 
   <header class="hero">
     <div class="hero-bg"></div>
-    <div class="card">
-      <div>Үйлөнүү үлпөт тою</div>
+    <div class="card reveal">
+      <div class="kicker">Үйлөнүү үлпөт тою</div>
       <h1>Азат &amp; Салтанат</h1>
       <div class="date">15-июнь, 2027-жыл</div>
-      <p>«Улуу Тоо» рестораны • Бишкек ш., 3-кичирайон, 146</p>
-      <p style="margin-top:12px;">Той ээси: апасы Замира</p>
+      <p class="place">«Улуу Тоо» рестораны • Бишкек ш., 3-кичирайон, 146</p>
+      <p class="host">Той ээси: апасы Замира</p>
     </div>
   </header>
 
-  <section class="section">
+  <section class="section reveal">
     <h2>Салтанатка калды</h2>
     <div class="timer">
-      <div class="t-box"><div id="d" class="t-num">00</div><div>Күн</div></div>
-      <div class="t-box"><div id="h" class="t-num">00</div><div>Саат</div></div>
-      <div class="t-box"><div id="m" class="t-num">00</div><div>Мүнөт</div></div>
-      <div class="t-box"><div id="s" class="t-num">00</div><div>Секунд</div></div>
+      <div class="t-box"><div id="d" class="t-num">00</div><div class="t-lbl">Күн</div></div>
+      <div class="t-box"><div id="h" class="t-num">00</div><div class="t-lbl">Саат</div></div>
+      <div class="t-box"><div id="m" class="t-num">00</div><div class="t-lbl">Мүнөт</div></div>
+      <div class="t-box"><div id="s" class="t-num">00</div><div class="t-lbl">Секунд</div></div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal">
     <h2>Көз ирмемдер</h2>
     <div class="grid">
-      <div class="photo"><img src="./1000161134.jpg" alt="" /></div>
-      <div class="photo"><img src="./1000161132.jpg" alt="" /></div>
-      <div class="photo"><img src="./1000161133.jpg" alt="" /></div>
+      <div class="photo"><img src="./1000161134.jpg" alt="Азат жана Салтанат" loading="lazy" /></div>
+      <div class="photo"><img src="./1000161132.jpg" alt="Азат жана Салтанат" loading="lazy" /></div>
+      <div class="photo"><img src="./1000161133.jpg" alt="Азат жана Салтанат" loading="lazy" /></div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal">
     <h2>Сыйлык кутучасы</h2>
-    <div id="gift" class="gift" onclick="this.classList.toggle('open')">
-      <img src="./1000159605.jpg" alt="" />
-      <div style="margin-top:10px; font-weight:600; color:#9c7634;">Ачуу үчүн басыңыз ✦</div>
+    <div id="gift" class="gift" role="button" tabindex="0" aria-expanded="false" onclick="toggleGift(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleGift(this);}">
+      <img src="./1000159605.jpg" alt="Сыйлык кутучасы" loading="lazy" />
+      <div class="gift-cta">Ачуу үчүн басыңыз ✦</div>
       <div class="gift-msg">Азат менен Салтанаттын бактысына арналган эң сонун белек — сиздин ак батаңыз!</div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal">
     <h2>Катышууңузду ырастаңыз</h2>
-    <form onsubmit="event.preventDefault(); document.getElementById('ok').style.display='block'; this.style.display='none';">
+    <form id="rsvpForm" onsubmit="event.preventDefault(); document.getElementById('ok').style.display='block'; this.style.display='none';">
       <input type="text" placeholder="Аты-жөнүңүз" required />
-      <select><option>Ооба, келебиз!</option><option>Келе албайбыз</option></select>
+      <select aria-label="Катышуу">
+        <option>Ооба, келебиз!</option>
+        <option>Келе албайбыз</option>
+      </select>
       <textarea rows="3" placeholder="Каалоо-тилек"></textarea>
       <button class="send" type="submit">Жөнөтүү</button>
     </form>
-    <div id="ok" style="display:none; margin-top:14px; color:#4f6356; font-weight:600;">Рахмат! Жообуңуз кабыл алынды.</div>
+    <div id="ok" class="ok">Рахмат! Жообуңуз кабыл алынды.</div>
   </section>
 
   <script>
     const audio = document.getElementById('music');
-    function toggleMusic() { audio.paused ? audio.play().catch(()=>{}) : audio.pause(); }
+    const musicBtn = document.getElementById('musicBtn');
+    const musicLabel = document.getElementById('musicLabel');
+
+    function syncMusicUI() {
+      const isPlaying = !audio.paused;
+      musicBtn.classList.toggle('playing', isPlaying);
+      musicBtn.setAttribute('aria-pressed', String(isPlaying));
+      musicLabel.textContent = isPlaying ? 'Токтотуу' : 'Музыка';
+    }
+
+    function toggleMusic() {
+      if (audio.paused) {
+        audio.play().then(syncMusicUI).catch(() => {});
+      } else {
+        audio.pause();
+        syncMusicUI();
+      }
+    }
+
+    audio.addEventListener('play', syncMusicUI);
+    audio.addEventListener('pause', syncMusicUI);
+
+    function toggleGift(el) {
+      const isOpen = el.classList.toggle('open');
+      el.setAttribute('aria-expanded', String(isOpen));
+    }
+
     const target = new Date('2027-06-15T17:00:00+06:00').getTime();
-    setInterval(() => {
+    const dEl = document.getElementById('d');
+    const hEl = document.getElementById('h');
+    const mEl = document.getElementById('m');
+    const sEl = document.getElementById('s');
+
+    function updateTimer() {
       const diff = Math.max(0, target - Date.now());
-      d.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      h.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-      m.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-      s.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-    }, 1000);
+      dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      hEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      mEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      sEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    const progressEl = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : '0%';
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
   </script>
 </body>
 </html>
