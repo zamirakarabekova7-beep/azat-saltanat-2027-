@@ -3,352 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Азат &amp; Салтанат — Үйлөнүү үлпөт тою | 15.06.2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  />
+  <title>Азат &amp; Салтанат — 15.06.2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --ivory: #fbf7f0;
-      --cream: #f4ece0;
-      --gold: #c69f59;
-      --gold-dark: #9c7634;
-      --sage: #8da193;
-      --sage-light: #dfe7e1;
-      --text: #3d332a;
-      --text-muted: #706256;
-      --shadow: 0 20px 50px rgba(85, 64, 38, 0.14);
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Montserrat', sans-serif; background: var(--ivory); color: var(--text); overflow-x: hidden; line-height: 1.7; }
-    body.locked { overflow: hidden; height: 100vh; }
-
-    /* Эшик */
-    .gate-overlay {
-      position: fixed; inset: 0; z-index: 9999;
-      display: flex; align-items: center; justify-content: center;
-      background: #e9ded0; perspective: 1800px;
-      transition: opacity 0.7s ease 0.8s, visibility 0.7s ease 0.8s;
+    body { font-family: 'Montserrat', sans-serif; background: #fbf7f0; color: #3d332a; overflow-x: hidden; }
+    @keyframes movePhoto {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.1) translate(-2%, -1.5%); }
+      100% { transform: scale(1) translate(0, 0); }
     }
-    .gate-overlay.opened { opacity: 0; visibility: hidden; pointer-events: none; }
-    .door-panel {
-      position: absolute; top: 0; width: 50%; height: 100%;
-      background-image: url('./1000159028.jpg'); background-size: 200% 100%; background-repeat: no-repeat;
-      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
-      pointer-events: none;
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
     }
-    .door-left { left: 0; background-position: left center; transform-origin: left center; }
-    .door-right { right: 0; background-position: right center; transform-origin: right center; }
-    .gate-overlay.opened .door-left { transform: rotateY(-105deg); }
-    .gate-overlay.opened .door-right { transform: rotateY(105deg); }
-
-    .gate-content {
-      position: relative; z-index: 20; text-align: center; padding: 40px 28px;
-      max-width: 440px; width: 90%; border-radius: 26px;
-      background: rgba(251,247,240,0.94); border: 1px solid rgba(198,159,89,0.55);
-      box-shadow: 0 24px 60px rgba(45,33,20,0.28);
-      animation: floatCard 4.5s ease-in-out infinite;
-    }
-    .gate-kicker { font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 10px; }
-    .gate-names { font-family: 'Great Vibes', cursive; font-size: clamp(2.8rem,8vw,3.8rem); color: var(--gold-dark); line-height: 1.15; }
-    .gate-date { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; letter-spacing: 0.16em; margin-bottom: 24px; }
-    .open-btn {
-      display: inline-flex; align-items: center; gap: 10px; padding: 15px 34px;
-      border-radius: 999px; border: none; cursor: pointer; touch-action: manipulation;
-      font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-      color: #fff; background: linear-gradient(135deg, #d7b46c, #a47c36);
-      box-shadow: 0 12px 28px rgba(156, 118, 52, 0.35);
-      transition: transform 0.2s ease;
-    }
-    .open-btn:active { transform: scale(0.96); }
-
-    #petalsCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
-    .music-toggle {
-      position: fixed; right: 20px; bottom: 20px; z-index: 900;
-      width: 56px; height: 56px; border-radius: 50%;
-      border: 1px solid rgba(198,159,89,0.7); background: rgba(251,247,240,0.94);
-      color: var(--gold-dark); cursor: pointer; font-size: 1.25rem;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
-    }
-    .music-toggle.playing { animation: spinSlow 7s linear infinite; }
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    /* Кыймыл анимациялары */
-    @keyframes kenBurnsStrong {
-      0% { transform: scale(1) translate3d(0, 0, 0) rotate(0deg); }
-      50% { transform: scale(1.13) translate3d(-2.5%, -1.8%, 0) rotate(0.7deg); }
-      100% { transform: scale(1) translate3d(0, 0, 0) rotate(0deg); }
-    }
-    @keyframes floatCard {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 20px 50px rgba(85, 64, 38, 0.14); }
-      50% { box-shadow: 0 26px 60px rgba(198, 159, 89, 0.28); }
-    }
-
-    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 80px 20px; overflow: hidden; }
-    .hero-bg {
-      position: absolute; inset: -10%;
-      background: linear-gradient(to bottom, rgba(251,247,240,0.3), rgba(251,247,240,0.9)), url('./1000159039.jpg') center/cover no-repeat;
-      animation: kenBurnsStrong 14s ease-in-out infinite; z-index: 0;
-    }
-    .hero-card {
-      position: relative; z-index: 1; max-width: 720px; width: 100%; padding: 56px 32px;
-      border-radius: 32px; background: rgba(251,247,240,0.9);
-      border: 1px solid rgba(198,159,89,0.55);
-      animation: floatCard 5.5s ease-in-out infinite, pulseGlow 5.5s ease-in-out infinite;
-    }
-    .eyebrow { font-size: 0.78rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; }
-    .hero-names { font-family: 'Great Vibes', cursive; font-size: clamp(3.4rem,11vw,5.8rem); color: var(--gold-dark); line-height: 1.08; }
-    .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.3rem,3.2vw,1.7rem); font-style: italic; margin-bottom: 20px; }
-    .gold-divider { width: 120px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 20px auto; }
-    .hero-date { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; }
-    .hero-venue { font-size: 0.96rem; color: var(--text-muted); margin-top: 8px; }
-
-    section { padding: 82px 20px; position: relative; overflow: hidden; }
-    .container { max-width: 980px; margin: 0 auto; position: relative; z-index: 1; }
-    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,5vw,3rem); font-weight: 700; color: var(--gold-dark); text-align: center; margin-bottom: 16px; line-height: 1.25; }
-    .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.8s ease, transform 0.8s ease; }
-
-    .invite-section { background: linear-gradient(180deg, var(--ivory) 0%, var(--cream) 100%); }
-    .ornate-card { background: rgba(255,255,255,0.88); border: 1px solid rgba(198,159,89,0.45); border-radius: 30px; padding: 46px 30px; text-align: center; box-shadow: var(--shadow); }
-    .invite-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.25rem,2.8vw,1.65rem); max-width: 700px; margin: 0 auto; }
-    .host-box { margin-top: 28px; display: inline-block; padding: 16px 32px; border-radius: 20px; background: var(--sage-light); }
-    .host-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.22em; color: #4f6356; }
-    .host-name { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700; }
-
-    .countdown-section { text-align: center; }
-    .countdown-bg {
-      position: absolute; inset: -10%;
-      background: linear-gradient(rgba(251,247,240,0.86), rgba(251,247,240,0.92)), url('./1000159605.jpg') center/cover no-repeat;
-      animation: kenBurnsStrong 16s ease-in-out infinite reverse; z-index: 0;
-    }
-    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(70px,1fr)); gap: 16px; max-width: 680px; margin: 0 auto; }
-    .time-box { background: rgba(255,255,255,0.92); border: 1px solid rgba(198,159,89,0.5); border-radius: 22px; padding: 22px 12px; animation: floatCard 4.2s ease-in-out infinite; }
-    .time-value { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,5vw,3rem); font-weight: 700; color: var(--gold-dark); line-height: 1; }
-    .time-label { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin-top: 8px; }
-
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 22px; }
-    .photo-frame { background: #fff; padding: 12px; border-radius: 24px; border: 1px solid rgba(198,159,89,0.4); box-shadow: var(--shadow); cursor: pointer; overflow: hidden; transition: transform 0.35s ease; }
-    .photo-frame:hover { transform: translateY(-8px) scale(1.01); }
-    .photo-frame img { width: 100%; height: 340px; object-fit: cover; border-radius: 16px; display: block; animation: kenBurnsStrong 12s ease-in-out infinite; }
-    .photo-frame:nth-child(2) img { animation-delay: -4s; }
-    .photo-frame:nth-child(3) img { animation-delay: -8s; }
-    .photo-caption { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; text-align: center; padding: 12px 6px 4px; color: var(--text-muted); }
-
-    .location-section { background: linear-gradient(180deg, var(--cream) 0%, var(--ivory) 100%); }
-    .location-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; }
-    .info-list { display: flex; flex-direction: column; gap: 16px; }
-    .info-item { background: rgba(255,255,255,0.92); border: 1px solid rgba(198,159,89,0.38); border-radius: 20px; padding: 18px 22px; }
-    .info-item small { display: block; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; }
-    .info-item strong { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; }
-    .map-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; padding: 14px 28px; border-radius: 999px; text-decoration: none; font-size: 0.85rem; font-weight: 600; color: #fff; background: linear-gradient(135deg, #d7b46c, #a47c36); }
-    .hall-preview { border-radius: 26px; overflow: hidden; border: 2px solid rgba(198,159,89,0.5); box-shadow: var(--shadow); }
-    .hall-preview img { width: 100%; height: 360px; object-fit: cover; display: block; animation: kenBurnsStrong 15s ease-in-out infinite; }
-
-    /* Интерактивдүү кутуча */
-    .gift-box-card { max-width: 460px; margin: 0 auto; background: #fff; padding: 18px; border-radius: 26px; border: 1px solid rgba(198,159,89,0.5); box-shadow: var(--shadow); cursor: pointer; touch-action: manipulation; transition: transform 0.35s ease; }
-    .gift-box-img-wrap { position: relative; border-radius: 18px; overflow: hidden; }
-    .gift-box-img-wrap img { width: 100%; height: 310px; object-fit: cover; display: block; animation: kenBurnsStrong 11s ease-in-out infinite; }
-    .gift-box-badge { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); background: rgba(61,51,42,0.88); color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 0.82rem; white-space: nowrap; }
-    .gift-box-reveal { display: none; margin-top: 18px; padding: 20px; border-radius: 20px; background: var(--sage-light); color: var(--text); animation: fadePop 0.45s ease; }
-    .gift-box-card.open .gift-box-reveal { display: block; }
-    .gift-box-card.open .gift-box-badge { background: var(--gold-dark); }
-    @keyframes fadePop { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-
-    .rsvp-form { max-width: 580px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-    .rsvp-form input, .rsvp-form select, .rsvp-form textarea { width: 100%; padding: 14px 18px; border-radius: 16px; border: 1px solid rgba(198,159,89,0.45); background: #fff; }
-    .rsvp-submit { padding: 15px 30px; border-radius: 999px; border: none; cursor: pointer; font-weight: 600; color: #fff; background: linear-gradient(135deg, #8da193, #627869); }
-    .rsvp-success { display: none; margin-top: 16px; padding: 18px; border-radius: 18px; background: var(--sage-light); color: #3e5244; text-align: center; }
-
-    .lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(28,22,17,0.9); display: none; align-items: center; justify-content: center; padding: 20px; }
-    .lightbox.active { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 16px; }
-
-    footer { text-align: center; padding: 50px 20px 70px; background: var(--cream); border-top: 1px solid rgba(198,159,89,0.35); }
-    .footer-names { font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--gold-dark); }
-
-    @media (max-width: 768px) {
-      .countdown-grid { grid-template-columns: repeat(2, 1fr); }
-      .location-grid { grid-template-columns: 1fr; }
-    }
+    .hero { position: relative; min-height: 92vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; overflow: hidden; }
+    .hero-bg { position: absolute; inset: -8%; background: linear-gradient(rgba(251,247,240,0.45), rgba(251,247,240,0.92)), url('./1000159039.jpg') center/cover no-repeat; animation: movePhoto 14s ease-in-out infinite; }
+    .card { position: relative; z-index: 2; max-width: 660px; width: 100%; background: rgba(251,247,240,0.92); border: 1px solid #c69f59; border-radius: 28px; padding: 44px 24px; animation: floatSoft 5s ease-in-out infinite; }
+    h1 { font-family: 'Great Vibes', cursive; font-size: clamp(3.2rem, 11vw, 5.2rem); color: #9c7634; }
+    .date { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; margin-top: 10px; }
+    .section { max-width: 900px; margin: 0 auto; padding: 56px 20px; text-align: center; }
+    h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: #9c7634; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .photo { border-radius: 20px; overflow: hidden; border: 1px solid #c69f59; background: #fff; }
+    .photo img { width: 100%; height: 290px; object-fit: cover; display: block; animation: movePhoto 12s ease-in-out infinite; }
+    .gift { max-width: 420px; margin: 0 auto; background: #fff; border: 1px solid #c69f59; border-radius: 22px; padding: 14px; cursor: pointer; }
+    .gift img { width: 100%; height: 260px; object-fit: cover; border-radius: 16px; animation: floatSoft 4s ease-in-out infinite; }
+    .gift-msg { display: none; margin-top: 14px; padding: 16px; border-radius: 14px; background: #dfe7e1; }
+    .gift.open .gift-msg { display: block; }
+    .music-btn { position: fixed; right: 18px; bottom: 18px; z-index: 99; width: 54px; height: 54px; border-radius: 50%; border: 1px solid #9c7634; background: #fbf7f0; color: #9c7634; font-size: 1.3rem; cursor: pointer; }
+    .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 560px; margin: 0 auto; }
+    .t-box { background: #fff; border: 1px solid #c69f59; border-radius: 16px; padding: 16px 8px; }
+    .t-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: #9c7634; }
+    form { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    input, select, textarea, button.send { padding: 13px 16px; border-radius: 14px; border: 1px solid #c69f59; font-family: inherit; }
+    button.send { background: #8da193; color: #fff; border: none; font-weight: 600; cursor: pointer; }
   </style>
 </head>
-<body class="locked">
-  <audio id="bgMusic" loop preload="auto">
-    <source src="./5715611551_1_tiktok_68d02d74a697e7_27318227%20(1).mp3" type="audio/mpeg" />
-  </audio>
-  <button id="musicBtn" class="music-toggle" type="button" title="Музыка">♪</button>
-  <canvas id="petalsCanvas"></canvas>
-
-  <div id="gateOverlay" class="gate-overlay">
-    <div class="door-panel door-left"></div>
-    <div class="door-panel door-right"></div>
-    <div class="gate-content">
-      <div class="gate-kicker">Үйлөнүү үлпөт тою</div>
-      <div class="gate-names">Азат &amp; Салтанат</div>
-      <div class="gate-date">15 • 06 • 2027</div>
-      <button id="openInviteBtn" class="open-btn" type="button" onclick="openInvitation()">
-        <span>Чакырууну ачуу</span><span>♪</span>
-      </button>
-    </div>
-  </div>
+<body>
+  <audio id="music" loop src="./5715611551_1_tiktok_68d02d74a697e7_27318227%20(1).mp3"></audio>
+  <button class="music-btn" onclick="toggleMusic()">♪</button>
 
   <header class="hero">
     <div class="hero-bg"></div>
-    <div class="hero-card reveal">
-      <div class="eyebrow">Салтанаттуу чакыруу</div>
-      <h1 class="hero-names">Азат &amp; Салтанат</h1>
-      <p class="hero-subtitle">Үйлөнүү үлпөт тоюна чакырабыз!</p>
-      <div class="gold-divider"></div>
-      <div class="hero-date">15-июнь, 2027-жыл</div>
-      <div class="hero-venue">«Улуу Тоо» рестораны • Бишкек ш., 3-кичирайон, 146</div>
+    <div class="card">
+      <div>Үйлөнүү үлпөт тою</div>
+      <h1>Азат &amp; Салтанат</h1>
+      <div class="date">15-июнь, 2027-жыл</div>
+      <p>«Улуу Тоо» рестораны • Бишкек ш., 3-кичирайон, 146</p>
+      <p style="margin-top:12px;">Той ээси: апасы Замира</p>
     </div>
   </header>
 
-  <section class="invite-section">
-    <div class="container reveal">
-      <h2 class="section-title">Урматтуу коноктор!</h2>
-      <div class="ornate-card">
-        <p class="invite-text">
-          Сиздерди биздин жашообуздагы эң кубанычтуу жана ак тилектерге толгон күнүбүздө —
-          сүйүктүү балдарыбыз <strong>Азат</strong> менен <strong>Салтанаттын</strong>
-          үйлөнүү үлпөт тоюна арналган салтанаттуу кечебиздин кадырлуу коногу болууга чакырабыз!
-        </p>
-        <div class="gold-divider"></div>
-        <div class="host-box">
-          <div class="host-label">Той ээси</div>
-          <div class="host-name">Апасы Замира</div>
-        </div>
-      </div>
+  <section class="section">
+    <h2>Салтанатка калды</h2>
+    <div class="timer">
+      <div class="t-box"><div id="d" class="t-num">00</div><div>Күн</div></div>
+      <div class="t-box"><div id="h" class="t-num">00</div><div>Саат</div></div>
+      <div class="t-box"><div id="m" class="t-num">00</div><div>Мүнөт</div></div>
+      <div class="t-box"><div id="s" class="t-num">00</div><div>Секунд</div></div>
     </div>
   </section>
 
-  <section class="countdown-section">
-    <div class="countdown-bg"></div>
-    <div class="container reveal">
-      <h2 class="section-title">Салтанатка калды</h2>
-      <div class="countdown-grid">
-        <div class="time-box"><div id="days" class="time-value">00</div><div class="time-label">Күн</div></div>
-        <div class="time-box"><div id="hours" class="time-value">00</div><div class="time-label">Саат</div></div>
-        <div class="time-box"><div id="minutes" class="time-value">00</div><div class="time-label">Мүнөт</div></div>
-        <div class="time-box"><div id="seconds" class="time-value">00</div><div class="time-label">Секунд</div></div>
-      </div>
+  <section class="section">
+    <h2>Көз ирмемдер</h2>
+    <div class="grid">
+      <div class="photo"><img src="./1000161134.jpg" alt="" /></div>
+      <div class="photo"><img src="./1000161132.jpg" alt="" /></div>
+      <div class="photo"><img src="./1000161133.jpg" alt="" /></div>
     </div>
   </section>
 
-  <section class="gallery-section">
-    <div class="container reveal">
-      <h2 class="section-title">Биздин көз ирмемдер</h2>
-      <div class="gallery-grid">
-        <div class="photo-frame" onclick="openLightbox('./1000161134.jpg')">
-          <img src="./1000161134.jpg" alt="Азат & Салтанат" />
-          <div class="photo-caption">Бирге кармашкан колдор</div>
-        </div>
-        <div class="photo-frame" onclick="openLightbox('./1000161132.jpg')">
-          <img src="./1000161132.jpg" alt="Гүл дестеси" />
-          <div class="photo-caption">Ак тилектер жана сүйүү</div>
-        </div>
-        <div class="photo-frame" onclick="openLightbox('./1000161133.jpg')">
-          <img src="./1000161133.jpg" alt="Нике күбөлүгү" />
-          <div class="photo-caption">Жаңы үй-бүлөнүн алгачкы кадамы</div>
-        </div>
-      </div>
+  <section class="section">
+    <h2>Сыйлык кутучасы</h2>
+    <div id="gift" class="gift" onclick="this.classList.toggle('open')">
+      <img src="./1000159605.jpg" alt="" />
+      <div style="margin-top:10px; font-weight:600; color:#9c7634;">Ачуу үчүн басыңыз ✦</div>
+      <div class="gift-msg">Азат менен Салтанаттын бактысына арналган эң сонун белек — сиздин ак батаңыз!</div>
     </div>
   </section>
 
-  <section class="location-section">
-    <div class="container reveal">
-      <h2 class="section-title">Той өтүүчү дарек</h2>
-      <div class="location-grid">
-        <div class="info-list">
-          <div class="info-item"><small>Датасы</small><strong>15-июнь, 2027-жыл</strong></div>
-          <div class="info-item"><small>Ресторан</small><strong>«Улуу Тоо»</strong></div>
-          <div class="info-item"><small>Дареги</small><strong>Бишкек шаары, 3-кичирайон, 146</strong></div>
-          <div>
-            <a class="map-btn" href="https://2gis.kg/bishkek/search/%D0%A3%D0%BB%D1%83%D1%83%20%D0%A2%D0%BE%D0%BE%203%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%20146" target="_blank" rel="noopener noreferrer">
-              2ГИС картадан ачуу ↗
-            </a>
-          </div>
-        </div>
-        <div class="hall-preview">
-          <img src="./1000159039.jpg" alt="Улуу Тоо рестораны" />
-        </div>
-      </div>
-    </div>
+  <section class="section">
+    <h2>Катышууңузду ырастаңыз</h2>
+    <form onsubmit="event.preventDefault(); document.getElementById('ok').style.display='block'; this.style.display='none';">
+      <input type="text" placeholder="Аты-жөнүңүз" required />
+      <select><option>Ооба, келебиз!</option><option>Келе албайбыз</option></select>
+      <textarea rows="3" placeholder="Каалоо-тилек"></textarea>
+      <button class="send" type="submit">Жөнөтүү</button>
+    </form>
+    <div id="ok" style="display:none; margin-top:14px; color:#4f6356; font-weight:600;">Рахмат! Жообуңуз кабыл алынды.</div>
   </section>
-
-  <section class="gift-section">
-    <div class="container reveal">
-      <h2 class="section-title">Сыйлык кутучасы</h2>
-      <div id="giftBoxCard" class="gift-box-card" onclick="toggleGiftBox()">
-        <div class="gift-box-img-wrap">
-          <img src="./1000159605.jpg" alt="Кутуча" />
-          <div id="giftBoxBadge" class="gift-box-badge">Кутучаны ачуу үчүн басыңыз ✦</div>
-        </div>
-        <div class="gift-box-reveal">
-          <strong>Ак бата &amp; каалоо-тилек:</strong><br />
-          Азат менен Салтанаттын түбөлүк бактысына арналган эң сонун белегиңиз — сиздин келгениңиз жана жылуу сөзүңүз!
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="rsvp-section">
-    <div class="container reveal">
-      <h2 class="section-title">Катышууңузду ырастаңыз</h2>
-      <div class="ornate-card">
-        <form id="rsvpForm" class="rsvp-form">
-          <input id="guestName" type="text" placeholder="Аты-жөнүңүз" required />
-          <select id="guestStatus" required>
-            <option value="Ооба, сөзсүз келебиз!">Ооба, сөзсүз келебиз!</option>
-            <option value="Өкүнүчкө каршы, келе албайбыз">Өкүнүчкө каршы, келе албайбыз</option>
-          </select>
-          <textarea id="guestWish" rows="3" placeholder="Каалоо-тилек"></textarea>
-          <button type="submit" class="rsvp-submit">Жоопту жөнөтүү</button>
-        </form>
-        <div id="rsvpSuccess" class="rsvp-success">Рахмат! Сиздин жообуңуз кабыл алынды. ❤️</div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-names">Азат &amp; Салтанат</div>
-    <div>15.06.2027 • Бишкек ш., «Улуу Тоо» • Той ээси: апасы Замира</div>
-  </footer>
-
-  <div id="lightbox" class="lightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt="" /></div>
 
   <script>
-    const gateOverlay = document.getElementById('gateOverlay');
-    const bgMusic = document.getElementById('bgMusic');
-    const musicBtn = document.getElementById('musicBtn');
-
-    function updateMusicUI(isPlaying) {
-      musicBtn.classList.toggle('playing', isPlaying);
-      musicBtn.innerHTML = isPlaying ? '♫' : '🔇';
-    }
-
-    function openInvitation() {
-      gateOverlay.classList.add('opened');
-      document.body.classList.remove('locked');
-      setTimeout(() => { gateOverlay.style.display = 'none'; }, 1400);
-      bgMusic.play().then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
-    }
-
-    musicBtn.addEventListener('click', () => {
-      if (bgMusic.paused) bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
-      else { bgMusic.pause(); updateMusicUI(false); }
-    });
-
-    function toggleGiftBox() {
-      const card = document.getElementById('giftBoxCard');
-      const badge = document.getElementById('giftBoxBadge');
-      card.classList.toggle('open');
-  
+    const audio = document.getElementById('music');
+    function toggleMusic() { audio.paused ? audio.play().catch(()=>{}) : audio.pause(); }
+    const target = new Date('2027-06-15T17:00:00+06:00').getTime();
+    setInterval(() => {
+      const diff = Math.max(0, target - Date.now());
+      d.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      h.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      m.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      s.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }, 1000);
+  </script>
+</body>
+</html>
